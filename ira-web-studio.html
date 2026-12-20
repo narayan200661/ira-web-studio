@@ -356,6 +356,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #service-modal .service-detail-grid ul { font-size:16px; line-height:1.6; }
       #service-modal .service-detail-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
     }
+    /* Keep the page and carousel within the available viewport. */
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { width:100%; max-width:100%; margin:0; overflow-x:hidden; }
+    @supports (overflow:clip) { html, body { overflow-x:clip; } }
+    body > div[data-stitch-vh] { width:100%; max-width:72rem; min-width:0; }
+    body > div[data-stitch-vh] > main { width:100%; max-width:100%; min-width:0; }
+    #top > *, #services, #services .service-track, #inquiry, #contact {
+      min-width:0; max-width:100%;
+    }
+    .brand-marquee { min-width:0; max-width:100%; }
+    #services { width:100%; }
+    #services .service-track { width:100%; overflow:hidden; }
+    #service-modal { max-width:100%; }
+    @media(max-width:900px) {
+      #services .service-track { min-height:0; height:auto; aspect-ratio:682 / 426;
+        max-height:420px; perspective:none; transform-style:flat; }
+      #services .service-slide { width:min(100%,650px); height:100%; transform:none !important; }
+      #services .service-slide:not(.is-active) { display:none !important; }
+      #services .service-slide.is-active { display:flex; opacity:1 !important; filter:none !important; }
+      #services .service-slide > .relative { animation:none; }
+      #services .service-slide:hover > .relative { scale:1; }
+      #services .mobile-service-action { display:flex; align-items:center; justify-content:center;
+        flex-direction:column; gap:8px; margin:8px 0 0; text-align:center; }
+      #services .mobile-service-action strong { font-size:18px; line-height:1.3; }
+      #services .mobile-service-action button { min-height:44px; padding:10px 18px;
+        border:1px solid #d6e2f0; border-radius:999px; background:#fff;
+        color:#17243b; font-size:15px; font-weight:600; cursor:pointer; }
+    }
 </style>
 </head>
 <body class="bg-pure-white text-ink font-body antialiased selection:bg-milk-white-active">
@@ -719,7 +747,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         pairImages[1].src='https://edvanceprime.com/homepagecontent/School-Education-Management.png'; pairImages[1].alt='School administration automation dashboard';
         pairCaptions[0].textContent='Hospital Automation'; pairCaptions[1].textContent='School Automation';
       }
-      document.body.classList.add('service-modal-open'); modal.hidden=false; modal.showModal(); modal.scrollTop=0; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); dialog.scrollTop=0; closeButton.focus({preventScroll:true});
+      window.scrollTo(0,window.scrollY); document.body.classList.add('service-modal-open'); modal.hidden=false; modal.showModal(); modal.scrollTop=0; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); dialog.scrollTop=0; closeButton.focus({preventScroll:true});
     }
     function closeService(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');setTimeout(()=>{modal.close();modal.hidden=true;document.body.classList.remove('service-modal-open');if(lastFocus)lastFocus.focus();},260);}
     slides.forEach((slide,index)=>{
