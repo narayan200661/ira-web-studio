@@ -328,6 +328,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #service-modal .service-detail-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
       #service-modal .service-detail-grid p, #service-modal .service-detail-grid ul { font-size:16px; line-height:1.6; }
     }
+    /* Native dialog keeps service details in the viewport. */
+    #service-modal { position:fixed; inset:0; width:100%; height:100%; height:100dvh;
+      max-width:none; max-height:none; margin:0; border:0; padding:20px;
+      overflow:hidden; background:rgba(18,27,42,.56); color:#1b1c1a;
+      text-align:left; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    #service-modal:not([open]), #service-modal[hidden] { display:none !important; }
+    #service-modal[open] { display:grid; place-items:center; }
+    #service-modal::backdrop { background:transparent; }
+    #service-modal .service-dialog { text-align:left; }
+    @media(max-width:900px), (pointer:coarse) {
+      #service-modal[open] { display:block; padding:0; overflow-x:hidden; overflow-y:auto;
+        overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background:#fff; }
+      #service-modal .service-dialog { width:100%; max-width:100%; height:auto; min-height:100%;
+        max-height:none; margin:0; border:0; border-radius:0; box-shadow:none;
+        overflow:visible; transform:none; }
+      #service-modal .service-modal-close { float:none; position:sticky;
+        top:max(8px,env(safe-area-inset-top)); display:block; width:44px; height:44px;
+        margin:8px 12px -52px auto; }
+      #service-modal .service-modal-hero { height:auto; min-height:0; width:100%; }
+      #service-modal .service-modal-hero img { width:100%; height:clamp(110px,28vw,200px); min-height:0; object-fit:cover; }
+      #service-modal .service-modal-pair:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #service-modal .service-modal-copy { width:100%; min-width:0; padding:20px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
+      #service-modal .service-modal-copy h2 { font-size:26px; line-height:1.2; }
+      #service-modal .service-description-row { flex-direction:column; align-items:flex-start; gap:12px; }
+      #service-modal #service-modal-description, #service-modal .service-detail-grid p,
+      #service-modal .service-detail-grid ul { font-size:16px; line-height:1.6; }
+      #service-modal .service-detail-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+    }
 </style>
 </head>
 <body class="bg-pure-white text-ink font-body antialiased selection:bg-milk-white-active">
@@ -506,7 +534,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <div id="service-modal" hidden aria-hidden="true">
+      <dialog id="service-modal" hidden aria-hidden="true">
         <section class="service-dialog" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
           <button class="service-modal-close" type="button" aria-label="Close service details">×</button>
           <div class="service-modal-hero"><img id="service-modal-image" alt="" loading="lazy"><div class="service-modal-pair" hidden><figure><img src="https://www.elviorobotics.com/assets/elvio-os-dashboard-mrbpb39-.jpg" alt="Hospital operations automation dashboard" loading="lazy"><figcaption id="service-pair-caption-one">Hospital Automation</figcaption></figure><figure><img src="https://edvanceprime.com/homepagecontent/School-Education-Management.png" alt="School administration automation dashboard" loading="lazy"><figcaption id="service-pair-caption-two">School Automation</figcaption></figure></div></div>
@@ -521,7 +549,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a class="service-start" href="#inquiry">Get Started</a>
           </div>
         </section>
-      </div>
+      </dialog>
 
     </main>
 
@@ -691,18 +719,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         pairImages[1].src='https://edvanceprime.com/homepagecontent/School-Education-Management.png'; pairImages[1].alt='School administration automation dashboard';
         pairCaptions[0].textContent='Hospital Automation'; pairCaptions[1].textContent='School Automation';
       }
-      document.body.classList.add('service-modal-open'); modal.hidden=false; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); dialog.scrollTop=0; closeButton.focus({preventScroll:true});
+      document.body.classList.add('service-modal-open'); modal.hidden=false; modal.showModal(); modal.scrollTop=0; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); dialog.scrollTop=0; closeButton.focus({preventScroll:true});
     }
-    function closeService(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');setTimeout(()=>{modal.hidden=true;document.body.classList.remove('service-modal-open');if(lastFocus)lastFocus.focus();},260);}
+    function closeService(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');setTimeout(()=>{modal.close();modal.hidden=true;document.body.classList.remove('service-modal-open');if(lastFocus)lastFocus.focus();},260);}
     slides.forEach((slide,index)=>{
       slide.addEventListener('click',()=>openService(index));
       slide.addEventListener('keydown',event=>{if(event.target===slide&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openService(index);}});
     });
     document.querySelector('[data-mobile-service-open]').addEventListener('click',()=>openService(current));
+    modal.addEventListener('cancel',event=>{event.preventDefault();closeService();});
     closeButton.addEventListener('click',closeService);
     translateButton.addEventListener('click',()=>{isHindi=!isHindi;descriptionNode.textContent=isHindi?hindiDescriptions[activeServiceIndex]:details[activeServiceIndex].description;translateButton.setAttribute('aria-pressed',String(isHindi));translateButton.setAttribute('aria-label',isHindi?'Show service description in English':'Translate description to Hindi');translateButton.querySelector('span:last-child').textContent=isHindi?'English':'हिन्दी';});
     modal.addEventListener('click',event=>{if(event.target===modal)closeService();});
-    document.addEventListener('keydown',event=>{if(!modal.hidden&&event.key==='Escape')closeService();});
+    document.addEventListener('keydown',event=>{if(!modal.hidden&&event.key==='Escape'){event.preventDefault();closeService();}});
     modal.querySelector('.service-start').addEventListener('click',closeService);
   })();
 </script>
