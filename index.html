@@ -251,7 +251,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animation: none;
       }
     }
-  </style>
+      /* Local robot artwork and small-screen service details */
+    #services .service-slide > .relative { position:relative; width:100%; aspect-ratio:682 / 426; container-type:inline-size; }
+    #services .service-slide img { display:block; width:100%; height:100%; object-fit:contain; }
+    #services .service-slide .robot-screen { position:absolute; left:18.8% !important; top:45.5% !important; width:22% !important; height:19% !important; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1cqw; text-align:center; }
+    #services .robot-screen button { display:inline-flex; align-items:center; justify-content:center; gap:.5em; padding:.35em .7em; border:1px solid #dededc; border-radius:999px; background:#f7f6f2; color:#1b1c1a; font:500 2.1cqw/1.2 Arial,sans-serif; text-transform:uppercase; white-space:nowrap; cursor:pointer; }
+    #services .robot-screen button span:first-child { width:.42em; height:.42em; border-radius:50%; background:#1b1c1a; }
+    #services .robot-screen h2 { margin:0; width:100%; font:600 2.05cqw/1.15 Arial,sans-serif; letter-spacing:-.025em; color:#1b1c1a; }
+    #service-modal .service-modal-hero img[hidden] { display:none; }
+    body.service-modal-open { overflow:hidden; }
+    @media(max-width:640px) {
+      #services .service-track { min-height:0; height:auto; aspect-ratio:682 / 426; }
+      #services .service-slide { width:100%; height:100%; transition:opacity .3s ease; }
+      #services .service-slide:not(.is-active) { visibility:hidden; }
+      #services .service-controls { margin-top:16px; }
+      #services .service-controls button { width:46px; height:46px; font-size:24px; }
+      #service-modal { padding:0; place-items:stretch; }
+      #service-modal .service-dialog { width:100%; height:100vh; height:100dvh; max-height:none; border:0; border-radius:0; overscroll-behavior:contain; }
+      #service-modal .service-modal-hero { min-height:0; height:clamp(150px,46vw,250px); }
+      #service-modal .service-modal-hero img { min-height:0; height:clamp(150px,46vw,250px); }
+      #service-modal .service-modal-hero.is-pair img { height:clamp(150px,46vw,250px); }
+      #service-modal .service-modal-hero figcaption { left:6px; bottom:6px; font-size:10px; padding:5px 7px; }
+      #service-modal .service-modal-copy { padding:22px 18px max(28px,env(safe-area-inset-bottom)); }
+      #service-modal .service-description-row { flex-direction:column-reverse; align-items:flex-start; gap:12px; }
+      #service-modal #service-modal-description { font-size:16px; line-height:1.65; margin:0; }
+      #service-modal .service-detail-grid { grid-template-columns:1fr; gap:18px; }
+      #service-modal .service-detail-grid p, #service-modal .service-detail-grid ul { font-size:16px; }
+      #service-modal .service-start { min-height:44px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #services .service-slide, #services .service-slide > .relative::before { animation:none; transition:none; }
+    }
+    #services .service-slide > .relative { animation:service-illustration-float 4s ease-in-out infinite; }
+    #services .service-slide img, #services .service-slide:hover img { animation:none; transform:none; }
+    #services .service-slide:hover > .relative { scale:1.025; }
+    #services .mobile-service-action { display:none; }
+    @media(max-width:640px) {
+      #services .mobile-service-action { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; margin:8px 0 0; text-align:center; }
+      #services .mobile-service-action strong { font-size:18px; line-height:1.3; }
+      #services .mobile-service-action button { min-height:44px; padding:10px 18px; border:1px solid #d6e2f0; border-radius:999px; background:#fff; color:#17243b; font-size:15px; font-weight:600; cursor:pointer; }
+    }
+    @media(prefers-reduced-motion:reduce) { #services .service-slide > .relative { animation:none; } }
+</style>
 </head>
 <body class="bg-pure-white text-ink font-body antialiased selection:bg-milk-white-active">
   <div class="min-h-[1024px] bg-pure-white flex flex-col justify-between px-page-margin py-gutter-lg max-w-6xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -339,8 +380,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 1. Website Design -->
           <article class="service-slide is-active w-full aspect-[4/3] bg-transparent items-center justify-center" aria-hidden="false" tabindex="0" role="button" aria-label="Website Design details">
             <div class="relative w-full aspect-[4/3]">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvnwlk67rXpxME-vfjFdTlOcGKyn6g8YpNxoXYXhpW_fYTcd03YHzQbHHmJc9sVWpsimoVl-ssKjCL5__gGw7JJTQqs39mJz04UgGHVI1hDxMaruS9ymqRlfRehI5aJmqTUHc_kFQAoe4sw_a0wTWMrbLabvt03AiZj8QTfupdf_kwSjTfw5KNeuIsx7yoAeTOSePWHgjN806LtefATtIvhSVvAzrwxlnq0EeSsHwIbKRsl3JLyevJuKqCYLZ" alt="White futuristic robot holding a pure white smartphone showing Website Design" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
-              <div aria-label="Phone screen showing Website Design service" class="absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
+              <img src="robot-service.png" alt="White futuristic robot holding a pure white smartphone showing Website Design" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
+              <div aria-label="Phone screen showing Website Design service" class="robot-screen absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
                 <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-milk-white border border-hairline px-gutter-xs py-gutter-xs text-ink shadow-sm">
                   <span class="w-1.5 h-1.5 rounded-full bg-ink animate-subtle-blink" aria-hidden="true"></span>
                   <span class="font-label text-label-sm text-ink uppercase" data-design-text-token="label-sm">My Service</span>
@@ -353,8 +394,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 2. Automation -->
           <article class="service-slide w-full aspect-[4/3] bg-transparent items-center justify-center" aria-hidden="true" tabindex="0" role="button" aria-label="Business Automation details">
             <div class="relative w-full aspect-[4/3]">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvnwlk67rXpxME-vfjFdTlOcGKyn6g8YpNxoXYXhpW_fYTcd03YHzQbHHmJc9sVWpsimoVl-ssKjCL5__gGw7JJTQqs39mJz04UgGHVI1hDxMaruS9ymqRlfRehI5aJmqTUHc_kFQAoe4sw_a0wTWMrbLabvt03AiZj8QTfupdf_kwSjTfw5KNeuIsx7yoAeTOSePWHgjN806LtefATtIvhSVvAzrwxlnq0EeSsHwIbKRsl3JLyevJuKqCYLZ" alt="White futuristic robot holding a pure white smartphone showing Automation" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
-              <div aria-label="Phone screen showing Automation service" class="absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
+              <img src="robot-service.png" alt="White futuristic robot holding a pure white smartphone showing Automation" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
+              <div aria-label="Phone screen showing Automation service" class="robot-screen absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
                 <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-milk-white border border-hairline px-gutter-xs py-gutter-xs text-ink shadow-sm">
                   <span class="w-1.5 h-1.5 rounded-full bg-ink animate-subtle-blink" aria-hidden="true"></span>
                   <span class="font-label text-label-sm text-ink uppercase" data-design-text-token="label-sm">My Service</span>
@@ -367,8 +408,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 3. App Development -->
           <article class="service-slide w-full aspect-[4/3] bg-transparent items-center justify-center" aria-hidden="true" tabindex="0" role="button" aria-label="App Development details">
             <div class="relative w-full aspect-[4/3]">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvnwlk67rXpxME-vfjFdTlOcGKyn6g8YpNxoXYXhpW_fYTcd03YHzQbHHmJc9sVWpsimoVl-ssKjCL5__gGw7JJTQqs39mJz04UgGHVI1hDxMaruS9ymqRlfRehI5aJmqTUHc_kFQAoe4sw_a0wTWMrbLabvt03AiZj8QTfupdf_kwSjTfw5KNeuIsx7yoAeTOSePWHgjN806LtefATtIvhSVvAzrwxlnq0EeSsHwIbKRsl3JLyevJuKqCYLZ" alt="White futuristic robot holding a pure white smartphone showing App Development" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
-              <div aria-label="Phone screen showing App Development service" class="absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
+              <img src="robot-service.png" alt="White futuristic robot holding a pure white smartphone showing App Development" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
+              <div aria-label="Phone screen showing App Development service" class="robot-screen absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
                 <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-milk-white border border-hairline px-gutter-xs py-gutter-xs text-ink shadow-sm">
                   <span class="w-1.5 h-1.5 rounded-full bg-ink animate-subtle-blink" aria-hidden="true"></span>
                   <span class="font-label text-label-sm text-ink uppercase" data-design-text-token="label-sm">My Service</span>
@@ -381,8 +422,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 4. ChatGPT Ads -->
           <article class="service-slide w-full aspect-[4/3] bg-transparent items-center justify-center" aria-hidden="true" tabindex="0" role="button" aria-label="ChatGPT Ads details">
             <div class="relative w-full aspect-[4/3]">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvnwlk67rXpxME-vfjFdTlOcGKyn6g8YpNxoXYXhpW_fYTcd03YHzQbHHmJc9sVWpsimoVl-ssKjCL5__gGw7JJTQqs39mJz04UgGHVI1hDxMaruS9ymqRlfRehI5aJmqTUHc_kFQAoe4sw_a0wTWMrbLabvt03AiZj8QTfupdf_kwSjTfw5KNeuIsx7yoAeTOSePWHgjN806LtefATtIvhSVvAzrwxlnq0EeSsHwIbKRsl3JLyevJuKqCYLZ" alt="White futuristic robot holding a pure white smartphone showing ChatGPT Ads" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
-              <div aria-label="Phone screen showing ChatGPT Ads service" class="absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
+              <img src="robot-service.png" alt="White futuristic robot holding a pure white smartphone showing ChatGPT Ads" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
+              <div aria-label="Phone screen showing ChatGPT Ads service" class="robot-screen absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
                 <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-milk-white border border-hairline px-gutter-xs py-gutter-xs text-ink shadow-sm">
                   <span class="w-1.5 h-1.5 rounded-full bg-ink animate-subtle-blink" aria-hidden="true"></span>
                   <span class="font-label text-label-sm text-ink uppercase" data-design-text-token="label-sm">My Service</span>
@@ -395,8 +436,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 5. Meta Ads & Google Ads -->
           <article class="service-slide w-full aspect-[4/3] bg-transparent items-center justify-center" aria-hidden="true" tabindex="0" role="button" aria-label="Meta Ads and Google Ads details">
             <div class="relative w-full aspect-[4/3]">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvnwlk67rXpxME-vfjFdTlOcGKyn6g8YpNxoXYXhpW_fYTcd03YHzQbHHmJc9sVWpsimoVl-ssKjCL5__gGw7JJTQqs39mJz04UgGHVI1hDxMaruS9ymqRlfRehI5aJmqTUHc_kFQAoe4sw_a0wTWMrbLabvt03AiZj8QTfupdf_kwSjTfw5KNeuIsx7yoAeTOSePWHgjN806LtefATtIvhSVvAzrwxlnq0EeSsHwIbKRsl3JLyevJuKqCYLZ" alt="White futuristic robot holding a pure white smartphone showing Meta Ads and Google Ads" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
-              <div aria-label="Phone screen showing Meta Ads and Google Ads service" class="absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
+              <img src="robot-service.png" alt="White futuristic robot holding a pure white smartphone showing Meta Ads and Google Ads" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
+              <div aria-label="Phone screen showing Meta Ads and Google Ads service" class="robot-screen absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
                 <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-milk-white border border-hairline px-gutter-xs py-gutter-xs text-ink shadow-sm">
                   <span class="w-1.5 h-1.5 rounded-full bg-ink animate-subtle-blink" aria-hidden="true"></span>
                   <span class="font-label text-label-sm text-ink uppercase" data-design-text-token="label-sm">My Service</span>
@@ -409,8 +450,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- 6. QR & Digital Menu -->
           <article class="service-slide w-full aspect-[4/3] bg-transparent items-center justify-center" aria-hidden="true" tabindex="0" role="button" aria-label="QR and Digital Menu details">
             <div class="relative w-full aspect-[4/3]">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvnwlk67rXpxME-vfjFdTlOcGKyn6g8YpNxoXYXhpW_fYTcd03YHzQbHHmJc9sVWpsimoVl-ssKjCL5__gGw7JJTQqs39mJz04UgGHVI1hDxMaruS9ymqRlfRehI5aJmqTUHc_kFQAoe4sw_a0wTWMrbLabvt03AiZj8QTfupdf_kwSjTfw5KNeuIsx7yoAeTOSePWHgjN806LtefATtIvhSVvAzrwxlnq0EeSsHwIbKRsl3JLyevJuKqCYLZ" alt="White futuristic robot holding a pure white smartphone showing QR and Digital Menu" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
-              <div aria-label="Phone screen showing QR and Digital Menu service" class="absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
+              <img src="robot-service.png" alt="White futuristic robot holding a pure white smartphone showing QR and Digital Menu" class="w-full h-full object-contain block select-none rounded-lg mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="ac5aaf903717d3ec===../../images/robot_holding_phone.jpg">
+              <div aria-label="Phone screen showing QR and Digital Menu service" class="robot-screen absolute flex flex-col items-center justify-center gap-gutter-sm p-0 text-center" style="left: 22.5%; top: 27%; width: 22%; height: 56%;">
                 <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-milk-white border border-hairline px-gutter-xs py-gutter-xs text-ink shadow-sm">
                   <span class="w-1.5 h-1.5 rounded-full bg-ink animate-subtle-blink" aria-hidden="true"></span>
                   <span class="font-label text-label-sm text-ink uppercase" data-design-text-token="label-sm">My Service</span>
@@ -421,6 +462,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
 
         </div>
+        <div class="mobile-service-action"><strong id="mobile-service-title" aria-live="polite">Website Design</strong><button type="button" data-mobile-service-open>View service details</button></div>
         <div class="service-controls" aria-label="Service slides">
           <button type="button" data-service-prev aria-label="Previous service">‹</button>
           <span class="service-count" aria-live="polite">01 / 06</span>
@@ -542,18 +584,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const offset = (i - current + slides.length + Math.floor(slides.length / 2)) % slides.length - Math.floor(slides.length / 2);
         const distance = Math.abs(offset);
         slide.classList.toggle('is-active', offset === 0);
-        slide.setAttribute('aria-hidden', 'false');
+        slide.setAttribute('aria-hidden', String(distance !== 0));
+        slide.tabIndex = distance ? -1 : 0;
         const spread = matchMedia('(max-width: 640px)').matches ? 42 : 68;
-        slide.style.transform = `translateX(${offset * spread}%) translateZ(${offset === 0 ? 0 : -Math.min(distance * 90, 320)}px) rotateY(${offset * -26}deg) scale(${Math.max(.62, 1 - distance * .12)})`;
+        slide.style.transform = matchMedia('(max-width: 640px)').matches ? 'none' : `translateX(${offset * spread}%) translateZ(${offset === 0 ? 0 : -Math.min(distance * 90, 320)}px) rotateY(${offset * -26}deg) scale(${Math.max(.62, 1 - distance * .12)})`;
         slide.style.opacity = distance > 2 ? '0' : String(1 - distance * .22);
         slide.style.filter = distance ? `brightness(${Math.max(.65, 1 - distance * .12)})` : 'none';
         slide.style.pointerEvents = distance ? 'none' : 'auto';
       });
+      document.querySelector('#mobile-service-title').textContent = slides[current].getAttribute('aria-label').replace(/ details$/,'');
       count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     }
     document.querySelector('[data-service-prev]').addEventListener('click', () => show(current - 1));
     document.querySelector('[data-service-next]').addEventListener('click', () => show(current + 1));
     document.addEventListener('keydown', event => {
+      if (!document.querySelector('#service-modal').hidden || !document.querySelector('#services').contains(document.activeElement)) return;
       if (event.key === 'ArrowLeft') show(current - 1);
       if (event.key === 'ArrowRight') show(current + 1);
     });
@@ -610,13 +655,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         pairImages[1].src='https://edvanceprime.com/homepagecontent/School-Education-Management.png'; pairImages[1].alt='School administration automation dashboard';
         pairCaptions[0].textContent='Hospital Automation'; pairCaptions[1].textContent='School Automation';
       }
-      modal.hidden=false; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); closeButton.focus();
+      document.body.classList.add('service-modal-open'); modal.hidden=false; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); closeButton.focus();
     }
-    function closeService(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');setTimeout(()=>{modal.hidden=true;if(lastFocus)lastFocus.focus();},260);}
+    function closeService(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');setTimeout(()=>{modal.hidden=true;document.body.classList.remove('service-modal-open');if(lastFocus)lastFocus.focus();},260);}
     slides.forEach((slide,index)=>{
-      slide.addEventListener('click',event=>{if(event.target.closest('button'))return;openService(index);});
+      slide.addEventListener('click',()=>openService(index));
       slide.addEventListener('keydown',event=>{if(event.target===slide&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openService(index);}});
     });
+    document.querySelector('[data-mobile-service-open]').addEventListener('click',()=>openService(current));
     closeButton.addEventListener('click',closeService);
     translateButton.addEventListener('click',()=>{isHindi=!isHindi;descriptionNode.textContent=isHindi?hindiDescriptions[activeServiceIndex]:details[activeServiceIndex].description;translateButton.setAttribute('aria-pressed',String(isHindi));translateButton.setAttribute('aria-label',isHindi?'Show service description in English':'Translate description to Hindi');translateButton.querySelector('span:last-child').textContent=isHindi?'English':'हिन्दी';});
     modal.addEventListener('click',event=>{if(event.target===modal)closeService();});
