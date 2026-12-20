@@ -292,6 +292,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #services .mobile-service-action button { min-height:44px; padding:10px 18px; border:1px solid #d6e2f0; border-radius:999px; background:#fff; color:#17243b; font-size:15px; font-weight:600; cursor:pointer; }
     }
     @media(prefers-reduced-motion:reduce) { #services .service-slide > .relative { animation:none; } }
+    /* Keep service details within the mobile viewport. */
+    #service-modal, #service-modal *, #service-modal *::before, #service-modal *::after { box-sizing:border-box; }
+    #service-modal { min-width:0; }
+    #service-modal .service-dialog { min-width:0; max-width:100%; overflow-x:hidden; overflow-y:auto; }
+    #service-modal .service-modal-hero, #service-modal .service-modal-copy,
+    #service-modal .service-detail-grid, #service-modal .service-detail-grid > div,
+    #service-modal .service-description-row, #service-modal #service-modal-description { min-width:0; }
+    #service-modal .service-modal-hero img { display:block; max-width:100%; min-width:0; }
+    #service-modal .service-modal-hero img[hidden] { display:none; }
+    #service-modal .service-modal-pair:not([hidden]) { min-width:0; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #service-modal .service-detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #service-modal .service-modal-copy { overflow-wrap:anywhere; }
+    @media(max-width:640px) {
+      #service-modal { display:block; inset:0; width:100%; height:100%; height:100dvh; padding:0; overflow:hidden; }
+      #service-modal[hidden] { display:none !important; }
+      #service-modal .service-dialog {
+        display:block; width:100%; max-width:100%; height:100%; max-height:100%;
+        margin:0; border:0; border-radius:0; overflow-x:hidden; overflow-y:auto;
+        overscroll-behavior:contain; -webkit-overflow-scrolling:touch; transform:none;
+      }
+      #service-modal .service-modal-close {
+        float:none; position:sticky; top:max(8px,env(safe-area-inset-top));
+        display:block; margin:8px 12px -50px auto; width:44px; height:44px;
+      }
+      #service-modal .service-modal-hero { width:100%; height:auto; min-height:0; grid-template-columns:minmax(0,1fr); }
+      #service-modal .service-modal-hero.is-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #service-modal .service-modal-hero img, #service-modal .service-modal-hero.is-pair img {
+        width:100%; height:clamp(130px,42vw,230px); min-height:0; object-fit:cover;
+      }
+      #service-modal .service-modal-copy { width:100%; padding:20px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
+      #service-modal .service-modal-copy h2 { font-size:clamp(24px,6vw,32px); line-height:1.2; }
+      #service-modal .service-description-row { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+      #service-modal #service-modal-description { width:100%; font-size:16px; line-height:1.6; }
+      #service-modal .service-detail-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+      #service-modal .service-detail-grid p, #service-modal .service-detail-grid ul { font-size:16px; line-height:1.6; }
+    }
 </style>
 </head>
 <body class="bg-pure-white text-ink font-body antialiased selection:bg-milk-white-active">
@@ -655,7 +691,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         pairImages[1].src='https://edvanceprime.com/homepagecontent/School-Education-Management.png'; pairImages[1].alt='School administration automation dashboard';
         pairCaptions[0].textContent='Hospital Automation'; pairCaptions[1].textContent='School Automation';
       }
-      document.body.classList.add('service-modal-open'); modal.hidden=false; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); closeButton.focus();
+      document.body.classList.add('service-modal-open'); modal.hidden=false; modal.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>modal.classList.add('is-open')); dialog.scrollTop=0; closeButton.focus({preventScroll:true});
     }
     function closeService(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');setTimeout(()=>{modal.hidden=true;document.body.classList.remove('service-modal-open');if(lastFocus)lastFocus.focus();},260);}
     slides.forEach((slide,index)=>{
