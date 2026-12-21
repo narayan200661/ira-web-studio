@@ -384,6 +384,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         border:1px solid #d6e2f0; border-radius:999px; background:#fff;
         color:#17243b; font-size:15px; font-weight:600; cursor:pointer; }
     }
+    /* Gentle motion for the robot, including on touch screens. */
+    @keyframes robot-greeting-rock {
+      0%,100% { transform:translate3d(0,0,0) rotate(-1.5deg); }
+      25% { transform:translate3d(2px,-4px,0) rotate(1.5deg); }
+      50% { transform:translate3d(0,-6px,0) rotate(-1deg); }
+      75% { transform:translate3d(-2px,-3px,0) rotate(1deg); }
+    }
+    #services .service-slide > .relative { animation:robot-greeting-rock 4s ease-in-out infinite; transform-origin:50% 60%; }
+    #services .service-slide:nth-child(2) > .relative { animation-delay:-.7s; }
+    #services .service-slide:nth-child(3) > .relative { animation-delay:-1.4s; }
+    #services .service-slide:nth-child(4) > .relative { animation-delay:-2.1s; }
+    #services .service-slide:nth-child(5) > .relative { animation-delay:-2.8s; }
+    #services .service-slide:nth-child(6) > .relative { animation-delay:-3.5s; }
+    #inquiry .inquiry-thanks { grid-column:1/-1; display:flex; align-items:center; gap:clamp(12px,3vw,24px);
+      padding:clamp(14px,3vw,24px); border:1px solid #cce2fa; border-radius:20px;
+      background:linear-gradient(135deg,#f4faff,#fff); color:#10213c; }
+    #inquiry .inquiry-thanks img { width:clamp(84px,24vw,150px); height:auto; flex:none; }
+    #inquiry .inquiry-thanks p { margin:0; font-size:clamp(17px,3vw,23px); line-height:1.4; font-weight:600; }
+    #inquiry .inquiry-thanks:focus { outline:none; }
+    #inquiry .inquiry-submit:disabled { opacity:.65; cursor:wait; }
+    @media(max-width:600px) { #inquiry .inquiry-thanks { grid-column:1; } }
+    @media(prefers-reduced-motion:reduce) { #services .service-slide > .relative { animation:none; } }
 </style>
 </head>
 <body class="bg-pure-white text-ink font-body antialiased selection:bg-milk-white-active">
@@ -594,6 +616,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <label class="whatsapp-followup"><input type="checkbox" name="whatsappFollowup" value="Yes"> I’m happy to receive a WhatsApp follow-up at 8303428283.</label>
         <button class="inquiry-submit" type="submit">SUBMIT INQUIRY →</button>
         <div class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></div>
+        <div class="inquiry-thanks" id="inquiry-thanks" hidden role="status" aria-live="polite" tabindex="-1">
+          <img src="robot-namaste.svg" alt="Robot greeting with folded hands">
+          <p>Thank you for connecting IRA-WEB-STUDIO.</p>
+        </div>
       </form>
     </section>
     <section id="contact" aria-label="Contact IRA Web Studio">
@@ -627,19 +653,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   (() => {
     const form = document.querySelector('#project-inquiry');
     const status = document.querySelector('#inquiry-status');
+    const thanks = document.querySelector('#inquiry-thanks');
+    const submitButton = form.querySelector('[type=submit]');
     const endpoint = 'https://script.google.com/macros/s/AKfycbyxcyosjxcJeBHTM6lbFWSUylKNr4PhLWwp09u0H8qOQO_9yXPfR1XLxkflCLM6xiuo/exec';
     form.addEventListener('submit', async event => {
-      event.preventDefault(); status.textContent = '';
+      event.preventDefault(); if (submitButton.disabled) return; status.textContent = ''; thanks.hidden = true;
       if (!form.reportValidity()) return;
       const phone = form.elements.phone.value;
       if ((phone.match(/\d/g) || []).length < 7) { form.elements.phone.setCustomValidity('Enter a valid phone number.'); form.elements.phone.reportValidity(); form.elements.phone.setCustomValidity(''); return; }
       if (endpoint.startsWith('PASTE_')) { status.textContent = 'Form is ready. Deploy the included Google Apps Script and add its URL to the page to enable email delivery.'; status.style.color = '#9a5b00'; return; }
       const data = Object.fromEntries(new FormData(form));
       data.whatsappFollowup = form.elements.whatsappFollowup.checked;
+      submitButton.disabled = true;
       try {
         await fetch(endpoint, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data) });
-        form.reset(); status.textContent = 'Inquiry submitted. Please check your Gmail inbox for the message.'; status.style.color = '#247b56';
-      } catch (error) { status.textContent = 'We couldn’t send your inquiry. Please try again or contact us on WhatsApp.'; status.style.color = '#a33'; }
+        form.reset(); thanks.hidden = false; thanks.focus({preventScroll:true}); thanks.scrollIntoView({block:'nearest', behavior:'auto'});
+      } catch (error) { status.textContent = 'We couldn’t send your inquiry. Please try again or contact us on WhatsApp.'; status.style.color = '#a33'; } finally { submitButton.disabled = false; }
     });
   })();
 </script>

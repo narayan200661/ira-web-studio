@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" role="img" aria-labelledby="title">
+  <title id="title">A friendly robot greeting with folded hands</title>
+  <defs>
+    <linearGradient id="shell" x2=".85" y2="1">
+      <stop stop-color="#fff"/><stop offset=".53" stop-color="#edf4fb"/><stop offset="1" stop-color="#aabed3"/>
+    </linearGradient>
+    <linearGradient id="dark" x2="1" y2="1">
+      <stop stop-color="#344b66"/><stop offset="1" stop-color="#101d31"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#bde9ff" stop-opacity=".8"/><stop offset="1" stop-color="#e7f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <circle cx="120" cy="108" r="107" fill="url(#halo)"/>
+  <ellipse cx="120" cy="208" rx="65" ry="7" fill="#7badd5" opacity=".19"/>
+  <!-- Torso and shoulder joints -->
+  <path d="M78 143Q83 119 106 117h28q23 2 28 26l-12 51q-30 20-60 0z" fill="url(#shell)" stroke="#91a8bf" stroke-width="2"/>
+  <path d="M100 181q20 11 40 0l-5 17q-15 9-30 0z" fill="url(#dark)"/>
+  <circle cx="79" cy="143" r="12" fill="url(#dark)"/>
+  <circle cx="161" cy="143" r="12" fill="url(#dark)"/>
+  <path d="M71 140q-13 8-15 25l16 8 15-26zM169 140q13 8 15 25l-16 8-15-26z" fill="url(#shell)" stroke="#91a8bf" stroke-width="2"/>
+  <!-- Neck and head -->
+  <path d="M108 110h24v17q-12 8-24 0z" fill="url(#dark)"/>
+  <rect x="54" y="55" width="14" height="32" rx="7" fill="#718ba4"/>
+  <rect x="172" y="55" width="14" height="32" rx="7" fill="#718ba4"/>
+  <path d="M64 58q3-35 56-37 53 2 56 37l-4 31q-8 28-52 29-44-1-52-29z" fill="url(#shell)" stroke="#91a8bf" stroke-width="2"/>
+  <path d="M73 59q5-24 47-25 42 1 47 25l-3 22q-6 20-44 21-38-1-44-21z" fill="url(#dark)"/>
+  <g fill="#25caff" filter="url(#glow)">
+    <circle cx="96" cy="68" r="10"/><circle cx="144" cy="68" r="10"/>
+  </g>
+  <g fill="#43d8ff" stroke="#9bf4ff" stroke-width="2">
+    <circle cx="96" cy="68" r="8"/><circle cx="144" cy="68" r="8"/>
+  </g>
+  <g fill="#d2fbff"><circle cx="96" cy="68" r="3.5"/><circle cx="144" cy="68" r="3.5"/></g>
+  <path d="M108 86q12 7 24 0" fill="none" stroke="#65cdec" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Bent forearms and palms joined in namaste -->
+  <path d="M57 161q-5 12 8 19 9 5 18-2l25-25-12-12-24 17z" fill="url(#shell)" stroke="#879fb8" stroke-width="2"/>
+  <path d="M183 161q5 12-8 19-9 5-18-2l-25-25 12-12 24 17z" fill="url(#shell)" stroke="#879fb8" stroke-width="2"/>
+  <path d="M94 143l10-10 12 13-10 11zM146 143l-10-10-12 13 10 11z" fill="url(#dark)"/>
+  <path d="M106 143l3-22 5-17q2-5 5-3v34l-2 14z" fill="url(#shell)" stroke="#758ea8" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M134 143l-3-22-5-17q-2-5-5-3v34l2 14z" fill="url(#shell)" stroke="#758ea8" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M114 112l-3 17m15-17 3 17" fill="none" stroke="#9db4ca" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M120 104v35" stroke="#5e7892" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
